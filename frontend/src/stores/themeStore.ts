@@ -25,11 +25,6 @@ function readStored(): ThemeMode | null {
   return v === 'dark' || v === 'light' ? v : null;
 }
 
-function systemPref(): ThemeMode {
-  if (typeof window === 'undefined' || !window.matchMedia) return 'dark';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 export const useThemeStore = create<ThemeState>((set, get) => ({
   mode: 'dark',
   _hasHydrated: false,
@@ -48,7 +43,7 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   },
 
   hydrate: () => {
-    const initial = readStored() ?? systemPref();
+    const initial = readStored() ?? 'dark';
     applyDom(initial);
     set({ mode: initial, _hasHydrated: true });
   },

@@ -38,11 +38,11 @@ describe('themeStore', () => {
     expect(document.documentElement.getAttribute(DOM_ATTR)).toBe('light');
   });
 
-  it('hydrate falls back to system prefers-color-scheme when no storage', () => {
+  it('hydrate defaults to dark when there is no saved preference', () => {
     Object.defineProperty(window, 'matchMedia', {
       writable: true,
       value: (query: string) => ({
-        matches: query === '(prefers-color-scheme: dark)',
+        matches: false,
         media: query,
         onchange: null,
         addListener: () => {},
@@ -54,7 +54,7 @@ describe('themeStore', () => {
     });
     bootstrapTheme();
     expect(useThemeStore.getState()._hasHydrated).toBe(true);
-    // system pref matches our mock = dark
     expect(useThemeStore.getState().mode).toBe('dark');
+    expect(document.documentElement.getAttribute(DOM_ATTR)).toBe('dark');
   });
 });
