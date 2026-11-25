@@ -774,7 +774,7 @@ export function DashboardPage() {
             />
           )}
         </div>
-        <DragOverlay>
+        <DragOverlay dropAnimation={null}>
           {activeTask ? (
             <TaskCard
               task={activeTask}
