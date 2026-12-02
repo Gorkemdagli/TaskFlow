@@ -1,0 +1,4 @@
+services:
+  web:
+    image: ghcr.io/gorkemdagli/task-app-web@sha256:${TASKFLOW_WEB_IMAGE_SHA256:?TASKFLOW_WEB_IMAGE_SHA256 must be set}
+    build: !reset null

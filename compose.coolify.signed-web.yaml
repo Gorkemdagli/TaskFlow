@@ -1,0 +1,4 @@
+include:
+  - path:
+      - ./compose.coolify.yaml
+      - ./deploy/compose.coolify.signed-web.overlay.yaml

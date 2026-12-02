@@ -758,12 +758,12 @@ export function TaskDetailPage() {
           <section
             aria-labelledby="comments-heading"
             data-testid="task-comments-region"
-            className="order-5 flex flex-col rounded-lg border border-border bg-card p-4 lg:order-none lg:max-h-none lg:flex lg:min-h-0 lg:flex-[2_1_0%] lg:flex-col lg:overflow-hidden"
+            className="order-5 flex flex-col overflow-hidden rounded-lg border border-border bg-card p-4 lg:order-none lg:min-h-0 lg:flex-[2_1_0%]"
           >
             <h2 id="comments-heading" className="mb-3 shrink-0 text-lg font-semibold">
               {t('tasks.detail.comments')} <span aria-hidden="true">({commentsData?.comments.length ?? 0})</span>
             </h2>
-            <div className="pr-1 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
+            <div className="max-h-[min(21.5rem,55dvh)] overflow-y-auto overscroll-contain pr-1 lg:max-h-none lg:min-h-0 lg:flex-1">
               <CommentList comments={commentsData?.comments ?? []} />
             </div>
             {allowedComment && id && (

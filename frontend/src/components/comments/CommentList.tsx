@@ -19,7 +19,7 @@ export function CommentList({ comments }: CommentListProps) {
         <li
           key={c.id}
           data-testid={`comment-${c.id}`}
-          className="py-3 text-card-foreground first:pt-0"
+          className="min-h-16 py-3 text-card-foreground first:pt-0"
         >
           <div className="flex items-start gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold">

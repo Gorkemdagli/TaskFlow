@@ -6,7 +6,7 @@
       "dest": "/api/v1/auth/[...path].ts"
     },
     { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "^/(login|register|dashboard|teams|teams/[^/]+|tasks|tasks/[^/]+|notifications|chat/[^/]+|profile|permissions|company|company/settings)/?$", "dest": "/app.html" }
   ],
   "headers": [
     {
@@ -24,6 +24,15 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(login|register)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
         }
       ]
     },

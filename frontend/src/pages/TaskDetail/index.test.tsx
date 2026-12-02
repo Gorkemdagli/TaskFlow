@@ -304,14 +304,12 @@ describe('TaskDetailPage — approved workbench', () => {
     expect(historyRegion).toHaveClass('lg:overscroll-contain');
 
     const commentsRegion = screen.getByTestId('task-comments-region');
-    expect(commentsRegion).not.toHaveClass('max-h-[28rem]', 'overflow-hidden');
-    expect(commentsRegion).toHaveClass('lg:overflow-hidden');
-    expect(commentsRegion).toHaveClass('lg:flex', 'lg:min-h-0', 'lg:flex-col');
+    expect(commentsRegion).not.toHaveClass('max-h-[min(24rem,55dvh)]');
+    expect(commentsRegion).toHaveClass('overflow-hidden');
+    expect(commentsRegion).toHaveClass('flex', 'flex-col', 'lg:min-h-0', 'lg:flex-[2_1_0%]');
     const commentsScrollRegion = commentsRegion.querySelector('h2 + div');
-    expect(commentsScrollRegion).not.toHaveClass('min-h-0', 'overflow-y-auto');
-    expect(commentsScrollRegion).not.toHaveClass('overscroll-contain');
-    expect(commentsScrollRegion).toHaveClass('lg:overscroll-contain');
-    expect(commentsScrollRegion).toHaveClass('lg:flex-1', 'lg:min-h-0', 'lg:overflow-y-auto');
+    expect(commentsScrollRegion).toHaveClass('max-h-[min(21.5rem,55dvh)]', 'overflow-y-auto', 'overscroll-contain');
+    expect(commentsScrollRegion).toHaveClass('lg:max-h-none', 'lg:min-h-0', 'lg:flex-1');
     const commentComposer = screen.getByTestId('comment-input').closest('form');
     expect(commentComposer?.parentElement).toHaveClass('shrink-0');
   });
